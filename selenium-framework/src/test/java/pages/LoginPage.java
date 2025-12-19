@@ -10,8 +10,8 @@ public class LoginPage {
     WebDriver driver;
     WebDriverWait wait;
 
-    By username = By.name("username");
-    By password = By.name("password");
+    By usernameField = By.name("username");   // verify locator
+    By passwordField = By.name("password");
     By loginButton = By.xpath("//button[@type='submit']");
 
     public LoginPage(WebDriver driver, WebDriverWait wait) {
@@ -19,11 +19,16 @@ public class LoginPage {
         this.wait = wait;
     }
 
-    public void login(String user, String pass) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(username))
-            .sendKeys(user);
+    public void login(String username, String password) {
 
-        driver.findElement(password).sendKeys(pass);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(usernameField))
+            .clear();
+        driver.findElement(usernameField).sendKeys(username);
+
+        wait.until(ExpectedConditions.visibilityOfElementLocated(passwordField))
+            .clear();
+        driver.findElement(passwordField).sendKeys(password);
+
         driver.findElement(loginButton).click();
     }
 }

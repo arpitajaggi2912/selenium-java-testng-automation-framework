@@ -9,6 +9,7 @@
           <include name="tearDown"/>
           <include name="startTest"/>
           <include name="captureFailureScreenshot"/>
+          <include name="validLoginTest" invocation-numbers="0"/>
           <include name="validLoginTest"/>
           <include name="tearDownReport"/>
           <include name="setupReport"/>
