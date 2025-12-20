@@ -1,32 +1,30 @@
-# Selenium Java TestNG Automation Framework
+## Selenium Java TestNG Automation Framework
 
-This repository contains a Selenium automation framework built using **Java, TestNG, Maven, and Page Object Model (POM)**.  
-The framework is designed for scalability, maintainability, and real-world test automation use cases.
+This project is a Selenium-based automation framework built using Java, TestNG, Maven, and Page Object Model (POM).
+It is designed for UI automation with reporting, data-driven testing, and reusable components.
 
 ---
 
-## 🔧 Tech Stack
-- Java
+## Tech Stack
+- Java (JDK 21)
 - Selenium WebDriver
 - TestNG
 - Maven
-- Page Object Model (POM)
-- WebDriverManager
-- Explicit Waits
+- Extent Reports
+- Apache POI (Excel)
+- Git & GitHub
+
 
 ---
 
-## 📂 Project Structure
-selenium-framework
-│
-├── src/test/java
-│ ├── base
-│ │ └── BaseTest.java
-│ ├── pages
-│ │ └── LoginPage.java
-│ └── tests
-│ └── LoginTest.java
-│
+## Framework Structure
+src/test/java
+ ├── base        → BaseTest (WebDriver setup & teardown)
+ ├── pages       → Page Object classes
+ ├── tests       → TestNG test classes
+ ├── utils       → Utilities (Extent, Excel, Screenshot)
+src/test/resources
+ └── testdata    → Excel test data
 ├── pom.xml
 └── README.md
 
@@ -48,6 +46,11 @@ selenium-framework
   https://opensource-demo.orangehrmlive.com/
 
 ---
+## Test Scenarios Automated
+- Valid login with correct credentials
+- Invalid login with incorrect credentials
+- Dashboard verification after successful login
+
 
 ## ▶️ How to Run the Tests
 
@@ -63,18 +66,19 @@ Run the following command:
 mvn test
 
 
-## 🧪 Test Scenarios Automated
-- Valid login with correct credentials
-- Dashboard page verification after successful login
+## Reports
+- Extent HTML report is generated after execution
+- Failure screenshots are captured automatically
+Location: test-output/ExtentReport.html
+
 
 ---
 
-## 🚀 Future Enhancements
-- Extent Reports (HTML test execution reports)
-- Data-driven testing using Excel
+## Future Enhancements
 - Cross-browser execution
-- CI/CD integration using Jenkins
+- CI/CD integration with Jenkins
 - API automation using Rest Assured
+
 
 👩‍💻 Author
 
