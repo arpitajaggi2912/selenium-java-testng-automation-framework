@@ -1,27 +1,27 @@
 package utils;
 
-import java.io.File;
-import java.io.IOException;
-
-import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
 public class ScreenshotUtil {
 
-    public static String captureScreenshot(WebDriver driver, String testName) {
-        String screenshotPath = "test-output/screenshots/" + testName + ".png";
+    public static String takeScreenshot(WebDriver driver, String testName) {
+        File src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
 
-        TakesScreenshot ts = (TakesScreenshot) driver;
-        File source = ts.getScreenshotAs(OutputType.FILE);
-        File destination = new File(screenshotPath);
+        String path = "test-output/screenshots/" + testName + ".png";
+        File dest = new File(path);
 
         try {
-            FileUtils.copyFile(source, destination);
+            Files.createDirectories(dest.getParentFile().toPath());
+            Files.copy(src.toPath(), dest.toPath());
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return screenshotPath;
+        return path;
     }
 }

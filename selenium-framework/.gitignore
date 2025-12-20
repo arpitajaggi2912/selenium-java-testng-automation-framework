@@ -1,1 +1,21 @@
-/target/
+# Maven
+target/
+
+# TestNG & Reports
+test-output/
+*.html
+*.xml
+
+# Screenshots
+screenshots/
+*.png
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
