@@ -88,6 +88,7 @@ Location: test-output/ExtentReport.html
 - CI/CD integration with Jenkins
 - API automation using Rest Assured
 
+CI trigger
 
 👩‍💻 Author
 
