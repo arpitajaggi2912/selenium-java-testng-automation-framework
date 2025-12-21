@@ -1,3 +1,11 @@
+![Java](https://img.shields.io/badge/Java-21-orange)
+![Selenium](https://img.shields.io/badge/Selenium-4.18.1-green)
+![TestNG](https://img.shields.io/badge/TestNG-7.x-blue)
+![Maven](https://img.shields.io/badge/Maven-Build-yellow)
+![Automation](https://img.shields.io/badge/Test%20Type-Automation-brightgreen)
+![Platform](https://img.shields.io/badge/Platform-Web-lightgrey)
+
+
 ## Selenium Java TestNG Automation Framework
 
 This project is a Selenium-based automation framework built using Java, TestNG, Maven, and Page Object Model (POM).
