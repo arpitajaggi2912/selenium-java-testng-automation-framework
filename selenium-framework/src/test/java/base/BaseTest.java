@@ -37,22 +37,21 @@ public class BaseTest {
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
 
-        WebDriverManager.chromedriver().setup();
-
         ChromeOptions options = new ChromeOptions();
+
         options.addArguments("--headless=new");
-        options.addArguments("--disable-gpu");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--window-size=1920,1080");
 
+        WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver(options);
+
         driver.manage().window().maximize();
         driver.get("https://opensource-demo.orangehrmlive.com/");
 
-        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
     }
-
 
     
     @BeforeMethod(alwaysRun = true)
