@@ -3,54 +3,50 @@ package tests;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
-import pages.LoginPage;
 import base.BaseTest;
-
+import pages.LoginPage;
+import utils.ExcelUtil;
 
 public class LoginTest extends BaseTest {
 
-    @Test
-    public void validLoginTest() {
-        LoginPage loginPage = new LoginPage(driver, wait);
-        test.info("Logging in with valid credentials");
-
-        loginPage.login("Admin", "admin123");
-
-        By dashboardHeader = By.xpath("//h6[text()='Dashboard']");
-        wait.until(ExpectedConditions.visibilityOfElementLocated(dashboardHeader));
-
-        Assert.assertTrue(driver.findElement(dashboardHeader).isDisplayed(),
-                "Dashboard not visible after login");
-    }
     
-    @Test
-    public void invalidPasswordLoginTest() {
-        LoginPage loginPage = new LoginPage(driver, wait);
-
-        loginPage.login("Admin", "wrong123");
-
-        By errorMsg = By.xpath("//p[contains(@class,'oxd-alert-content-text')]");
-
-        wait.until(ExpectedConditions.visibilityOfElementLocated(errorMsg));
-
-        Assert.assertTrue(driver.findElement(errorMsg).isDisplayed(),
-                "Error message not shown for invalid login");
+    @DataProvider(name = "loginData")
+    public Object[][] loginData() {
+        return ExcelUtil.getTestData("LoginData");
     }
 
-    @Test
-    public void emptyCredentialsLoginTest() {
+    
+    @Test(dataProvider = "loginData")
+    public void loginTest(String username, String password, String expectedResult) {
+
         LoginPage loginPage = new LoginPage(driver, wait);
+        test.info("Executing login test with Excel data");
 
-        loginPage.clickLoginOnly();   
-        By requiredFieldError = By.xpath("//span[text()='Required']");
+        loginPage.login(username, password);
 
+        if (expectedResult.equalsIgnoreCase("success")) {
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(requiredFieldError));
+            By dashboard = By.xpath("//h6[text()='Dashboard']");
+            wait.until(ExpectedConditions.visibilityOfElementLocated(dashboard));
+            Assert.assertTrue(driver.findElement(dashboard).isDisplayed(),
+                    "Dashboard not displayed");
 
-        Assert.assertTrue(driver.findElement(requiredFieldError).isDisplayed(),
-                "Validation error not shown for empty credentials");
+        } else if (expectedResult.equalsIgnoreCase("failure")) {
+
+            By errorMsg = By.xpath("//p[contains(@class,'oxd-alert-content-text')]");
+            wait.until(ExpectedConditions.visibilityOfElementLocated(errorMsg));
+            Assert.assertTrue(driver.findElement(errorMsg).isDisplayed(),
+                    "Error message not displayed");
+
+        } else if (expectedResult.equalsIgnoreCase("required")) {
+
+            By required = By.xpath("//span[text()='Required']");
+            wait.until(ExpectedConditions.visibilityOfElementLocated(required));
+            Assert.assertTrue(driver.findElement(required).isDisplayed(),
+                    "Required validation not displayed");
+        }
     }
-
 }
