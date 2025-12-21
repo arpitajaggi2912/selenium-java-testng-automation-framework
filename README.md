@@ -89,7 +89,12 @@ Location: test-output/ExtentReport.html
 - API automation using Rest Assured
 
 ## CI/CD Integration
-This project uses GitHub Actions to run Selenium tests automatically on every push using headless Chrome.
+This framework is integrated with GitHub Actions.
+On every push to the master branch:
+- Maven tests are executed
+- Headless Chrome is used
+- Test results are available in Actions logs
+
 
 
 👩‍💻 Author
