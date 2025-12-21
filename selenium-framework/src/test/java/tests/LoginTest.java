@@ -19,8 +19,9 @@ public class LoginTest extends BaseTest {
     }
 
     
-    @Test(dataProvider = "loginData")
+    @Test(dataProvider = "loginData", alwaysRun = true)
     public void loginTest(String username, String password, String expectedResult) {
+
 
         LoginPage loginPage = new LoginPage(driver, wait);
         test.info("Executing login test with Excel data");
@@ -31,8 +32,16 @@ public class LoginTest extends BaseTest {
 
             By dashboard = By.xpath("//h6[text()='Dashboard']");
             wait.until(ExpectedConditions.visibilityOfElementLocated(dashboard));
-            Assert.assertTrue(driver.findElement(dashboard).isDisplayed(),
-                    "Dashboard not displayed");
+            By dashboardHeader = By.xpath("//h6[normalize-space()='Dashboard']");
+
+            wait.until(ExpectedConditions.presenceOfElementLocated(dashboardHeader));
+            wait.until(ExpectedConditions.visibilityOfElementLocated(dashboardHeader));
+
+            Assert.assertTrue(driver.findElement(dashboardHeader).isDisplayed(),
+                    "Dashboard not visible after login");
+            
+            driver.navigate().refresh();
+
 
         } else if (expectedResult.equalsIgnoreCase("failure")) {
 
