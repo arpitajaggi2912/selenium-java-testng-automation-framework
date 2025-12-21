@@ -80,6 +80,9 @@ public class BaseTest {
   
     @AfterSuite(alwaysRun = true)
     public void flushReport() {
-        extent.flush();
+        if (extent != null) {
+            extent.flush();
+        }
     }
+
 }
