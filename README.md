@@ -4,6 +4,8 @@
 ![Maven](https://img.shields.io/badge/Maven-Build-yellow)
 ![Automation](https://img.shields.io/badge/Test%20Type-Automation-brightgreen)
 ![Platform](https://img.shields.io/badge/Platform-Web-lightgrey)
+![CI](https://github.com/<your-username>/<repo-name>/actions/workflows/selenium-ci.yml/badge.svg)
+
 
 
 ## Selenium Java TestNG Automation Framework
