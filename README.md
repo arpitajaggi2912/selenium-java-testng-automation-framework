@@ -7,7 +7,6 @@
 ![CI](https://github.com/<your-username>/<repo-name>/actions/workflows/selenium-ci.yml/badge.svg)
 
 
-
 ## Selenium Java TestNG Automation Framework
 
 This project is a Selenium-based automation framework built using Java, TestNG, Maven, and Page Object Model (POM).
@@ -89,6 +88,7 @@ Location: test-output/ExtentReport.html
 - CI/CD integration with Jenkins
 - API automation using Rest Assured
 
+CI trigger
 
 👩‍💻 Author
 
