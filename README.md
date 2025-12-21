@@ -88,7 +88,9 @@ Location: test-output/ExtentReport.html
 - CI/CD integration with Jenkins
 - API automation using Rest Assured
 
-CI trigger
+## CI/CD Integration
+This project uses GitHub Actions to run Selenium tests automatically on every push using headless Chrome.
+
 
 👩‍💻 Author
 
